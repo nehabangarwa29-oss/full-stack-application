@@ -1,0 +1,4 @@
+import {Toaster} from "react-hot-toast";import {BrowserRouter,Routes,Route,Navigate,Outlet} from "react-router-dom";
+import {AuthProvider,useAuth} from "./Auth";import Layout from "./Layout";import Login from "./Login";import{Dashboard,Teams,Projects,Tasks,Users,Audit}from"./Pages";
+function Guard(){const{user,loading}=useAuth();if(loading)return <p>Loading...</p>;return user?<Outlet/>:<Navigate to="/login"/>}
+export default function App(){return <AuthProvider><BrowserRouter><Toaster/><Routes><Route path="/login" element={<Login/>}/><Route element={<Guard/>}><Route element={<Layout/>}><Route index element={<Dashboard/>}/><Route path="/teams" element={<Teams/>}/><Route path="/projects" element={<Projects/>}/><Route path="/tasks" element={<Tasks/>}/><Route path="/users" element={<Users/>}/><Route path="/audit" element={<Audit/>}/></Route></Route></Routes></BrowserRouter></AuthProvider>}
